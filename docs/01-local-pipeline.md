@@ -21,7 +21,16 @@ docker exec jenkins-practice cat /var/jenkins_home/secrets/initialAdminPassword
 
 처음 접속하면 **Unlock Jenkins** 화면이 나온다. Jenkins는 빈 저장 공간에서 초기화될 때 임시 관리자 비밀번호를 생성한다. 위 명령에서 `docker exec`는 실행 중인 컨테이너 안에서 명령을 실행하고, `cat`은 비밀번호 파일의 내용을 읽는다. 브라우저에 그 값을 입력하면 첫 관리자 설정을 진행할 수 있다. 명령은 학습 기록에 남겨도 되지만, 출력된 비밀번호는 개인 값이므로 공개 커밋이나 화면 캡처에서 제외한다.
 
-**Install suggested plugins**는 이후 실습에 사용할 Git과 Pipeline 등의 기능을 설치한다. 이어서 만드는 관리자 계정은 내 Jenkins 관리 화면에 로그인할 때 쓴다. 공개 GitHub 저장소의 코드를 읽는 것은 이후에 별도로 설정한다.
+#### Install suggested plugins를 누르면 무엇이 설치되나?
+
+플러그인은 Jenkins에 기능을 추가하는 확장 프로그램이다. **Install suggested plugins**를 누르면 Jenkins가 흔히 쓰이는 기능을 모아 둔 추천 목록과 각 기능에 필요한 다른 플러그인을 내려받아 현재 Jenkins에 설치한다. [Jenkins 초기 설정 가이드](https://www.jenkins.io/doc/book/installing/docker/#customizing-jenkins-with-plugins)
+
+1편에서 바로 쓸 기능은 두 가지다.
+
+- **Pipeline**은 **New Item → Pipeline** 작업을 만들고, `Jenkinsfile`에 적은 `Hello` 단계를 실행하게 해 준다.
+- **Git**은 Jenkins가 지정한 저장소에서 코드를 가져오게 해 준다. 설치 후 작업 설정에 저장소 주소와 브랜치를 입력해야 어느 코드를 가져올지 정해진다.
+
+이 실습에서는 추천 설치를 선택하면 된다. 설치한 항목은 나중에 **Manage Jenkins → Plugins → Installed plugins**에서 확인할 수 있다. 이어서 만드는 관리자 계정은 내 Jenkins 관리 화면에 로그인할 때 쓴다. [플러그인 관리 가이드](https://www.jenkins.io/doc/book/managing/plugins/)
 
 #### PC나 컨테이너를 껐다 켜도 ‘첫 실행’인가?
 
