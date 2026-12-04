@@ -4,14 +4,14 @@
 
 ### 1. Docker로 Jenkins 실행
 
-Windows에서 Docker Desktop을 켠 뒤 PowerShell에서 실행한다. 포트는 내 PC의 루프백 주소에 연결하고, Jenkins 설정과 빌드 기록은 Docker 볼륨에 저장한다.
+Windows에서 Docker Desktop을 켠 뒤 PowerShell에서 실행한다. 내 PC의 8090 포트를 컨테이너의 8080 포트에 연결하고, Jenkins 설정과 빌드 기록은 Docker 볼륨에 저장한다.
 
 ```powershell
 docker pull jenkins/jenkins:lts-jdk21
-docker run -d --name jenkins-practice -p 127.0.0.1:8080:8080 -v jenkins_practice_home:/var/jenkins_home jenkins/jenkins:lts-jdk21
+docker run -d --name jenkins-practice -p 127.0.0.1:8090:8080 -v jenkins_practice_home:/var/jenkins_home jenkins/jenkins:lts-jdk21
 ```
 
-브라우저에서 [Jenkins 관리 화면](http://localhost:8080)을 연다. 초기 비밀번호는 아래 명령으로 확인한다. 화면에서 비밀번호를 입력한 뒤 **Install suggested plugins**를 선택하고 관리자 계정을 만든다.
+브라우저에서 [Jenkins 관리 화면](http://localhost:8090)을 연다. 초기 비밀번호는 아래 명령으로 확인한다. 화면에서 비밀번호를 입력한 뒤 **Install suggested plugins**를 선택하고 관리자 계정을 만든다.
 
 ```powershell
 docker exec jenkins-practice cat /var/jenkins_home/secrets/initialAdminPassword
