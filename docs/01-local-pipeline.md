@@ -61,6 +61,20 @@ pipeline {
 }
 ```
 
+#### 실제 빌드 #1에서 무슨 일이 일어났나?
+
+`jenkins-practice`는 저장해 둔 작업의 이름이고, `#1`은 그 작업을 처음 실행했을 때 붙은 번호다. **Build Now**를 누르자 Jenkins가 작업 설정의 **Script** 칸에 저장한 코드를 실행했다. 이번 코드에서 실제로 시킨 일은 콘솔에 한 줄을 출력하는 것이었다.
+
+| 콘솔에서 본 내용 | 코드 또는 동작과의 연결 |
+| --- | --- |
+| `Started by user …` | 로그인한 사용자가 수동으로 실행했다. |
+| `Running on Jenkins in /var/jenkins_home/workspace/jenkins-practice` | `agent any`에 따라 실행할 곳을 배정받았다. 표시된 경로는 이번 작업에 할당된 컨테이너 안의 작업 폴더다. |
+| `[Pipeline] { (Hello)` | `stage('Hello')`로 이름 붙인 단계에 들어갔다. |
+| `[Pipeline] echo` 다음 줄의 `Hello Jenkins v1` | 첫 줄은 Jenkins가 실행한 단계의 종류이고, 두 번째 줄은 우리가 적은 메시지다. |
+| `Finished: SUCCESS` | 정의한 단계가 오류 없이 끝났다. |
+
+빌드 기록에서 **성공의 의미는 그때 정의한 작업에 달려 있다**. #1에서 확인한 것은 메시지 출력이다. GitHub에서 코드를 가져오는 과정은 3단계에서, 테스트와 패키징은 2편에서 직접 확인한다.
+
 ### 3. GitHub 저장소 연결
 
 위 코드를 저장소 루트의 `Jenkinsfile`로 저장하고 GitHub의 `main`에 올린다. Jenkins 작업에서 **Configure → Pipeline**을 열어 아래 값을 설정한다.
