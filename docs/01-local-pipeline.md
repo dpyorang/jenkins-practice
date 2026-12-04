@@ -17,6 +17,23 @@ docker run -d --name jenkins-practice -p 127.0.0.1:8090:8080 -v jenkins_practice
 docker exec jenkins-practice cat /var/jenkins_home/secrets/initialAdminPassword
 ```
 
+#### 초기 비밀번호는 왜 필요한가?
+
+처음 접속하면 **Unlock Jenkins** 화면이 나온다. Jenkins는 빈 저장 공간에서 초기화될 때 임시 관리자 비밀번호를 생성한다. 위 명령에서 `docker exec`는 실행 중인 컨테이너 안에서 명령을 실행하고, `cat`은 비밀번호 파일의 내용을 읽는다. 브라우저에 그 값을 입력하면 첫 관리자 설정을 진행할 수 있다. 명령은 학습 기록에 남겨도 되지만, 출력된 비밀번호는 개인 값이므로 공개 커밋이나 화면 캡처에서 제외한다.
+
+**Install suggested plugins**는 이후 실습에 사용할 Git과 Pipeline 등의 기능을 설치한다. 이어서 만드는 관리자 계정은 내 Jenkins 관리 화면에 로그인할 때 쓴다. 공개 GitHub 저장소의 코드를 읽는 것은 이후에 별도로 설정한다.
+
+#### PC나 컨테이너를 껐다 켜도 ‘첫 실행’인가?
+
+여기서 ‘첫 실행’은 **Jenkins가 비어 있는 저장 공간을 처음 사용하는 때**다. 위 실행 명령의 `-v jenkins_practice_home:/var/jenkins_home`은 설정, 계정, 작업, 빌드 기록이 쌓이는 컨테이너 경로를 `jenkins_practice_home`이라는 Docker 볼륨에 연결한다.
+
+| 어떤 상태에서 다시 켰나? | 무엇이 보이나? |
+| --- | --- |
+| 초기 설정을 마친 뒤 같은 볼륨으로 시작 | 기존 계정과 작업을 그대로 사용한다. PC 재부팅 후 컨테이너가 멈춰 있으면 Docker Desktop을 켜고 `docker start jenkins-practice`로 시작한다. |
+| 잠금 해제 화면에서 멈춘 뒤 같은 볼륨으로 시작 | 잠금 해제 화면에서 위 명령으로 기존 초기 비밀번호를 읽어 이어간다. |
+| 컨테이너를 새로 만들고 기존 볼륨을 다시 연결 | 기존 볼륨에 저장된 설정 상태에서 이어간다. |
+| 새 빈 볼륨을 연결해 시작 | 별도의 Jenkins 환경으로 초기화되어 새 초기 비밀번호가 생성된다. |
+
 ### 2. Jenkins 화면에서 첫 Pipeline 실행
 
 **New Item → Pipeline**에서 `jenkins-practice` 작업을 만들고 **Pipeline script**에 아래 코드를 붙여 넣는다. **Build Now → Console Output**에서 `Hello Jenkins v1`과 `Finished: SUCCESS`를 확인한다.
