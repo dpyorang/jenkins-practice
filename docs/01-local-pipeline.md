@@ -75,23 +75,23 @@ pipeline {
 
 빌드 기록에서 **성공의 의미는 그때 정의한 작업에 달려 있다**. #1에서 확인한 것은 메시지 출력이다. GitHub에서 코드를 가져오는 과정은 3단계에서, 테스트와 패키징은 2편에서 직접 확인한다.
 
-### 3. GitHub 저장소 연결
+### 3. Jenkins 작업에 GitHub의 Jenkinsfile 연결하기
 
-위 코드를 저장소 루트의 `Jenkinsfile`로 저장하고 GitHub의 `main`에 올린다. Jenkins 작업에서 **Configure → Pipeline**을 열어 아래 값을 설정한다.
+1. 첫 빌드에서 실행한 스크립트를 저장소 최상위 폴더에 `Jenkinsfile`이라는 이름으로 저장하고 GitHub의 `main` 브랜치에 올린다.
+2. Jenkins에서 기존 **jenkins-practice → Configure → Pipeline**을 연다. **Definition**을 `Pipeline script`에서 `Pipeline script from SCM`으로 변경한다. SCM은 Git과 같은 버전 관리 시스템을 뜻한다. 이 설정을 선택하면 작업을 실행할 때 Jenkins가 지정된 저장소에서 파이프라인 정의를 읽는다.
+3. 다음 값을 입력하고 **Save**를 누른다.
 
-| 항목 | 값 |
-| --- | --- |
-| Definition | `Pipeline script from SCM` |
-| SCM | `Git` |
-| Repository URL | Jenkins 학습용 GitHub 저장소의 HTTPS 주소 |
-| Branch Specifier | `*/main` |
-| Script Path | `Jenkinsfile` |
-
-비공개 저장소라면 Jenkins에 저장소 읽기용 자격 증명을 추가한다. 저장 후 **Build Now**로 `v1`이 출력되는지 확인한다.
+| 설정 | 실습에서 사용한 값 | Jenkins에 알려 주는 내용 |
+| --- | --- | --- |
+| SCM | `Git` | 저장소에 접근할 때 Git을 사용한다. |
+| Repository URL | `https://github.com/dpyorang/jenkins-practice.git` | 파이프라인 파일을 찾을 저장소 주소다. |
+| Credentials | `- none -` | 이 공개 저장소는 인증 없이 읽을 수 있다. 비공개 저장소라면 읽기 권한이 있는 자격 증명을 선택한다. |
+| Branch Specifier | `*/main` | 원격 저장소의 `main` 브랜치를 사용한다. |
+| Script Path | `Jenkinsfile` | 선택한 브랜치의 저장소 루트를 기준으로 파일을 찾는다. 이 실습에서는 파일이 루트에 있다. |
 
 #### 실제 빌드 #2에서 GitHub 연결 확인
 
-작업 설정에서 **Pipeline script from SCM → Git**을 선택하고 공개 저장소 `https://github.com/dpyorang/jenkins-practice.git`, 브랜치 `*/main`, Script Path `Jenkinsfile`을 지정했다. Credentials는 기본값으로 두고 **지금 빌드**를 눌렀다.
+작업 화면에서 **지금 빌드 → #2 → Console Output**을 열었다. 화면에 입력한 스크립트와 GitHub의 파일 모두 같은 문구를 출력하므로, 연결 여부는 콘솔 앞부분의 Git 로그로 확인했다.
 
 | 빌드 #2에서 확인한 로그 | 의미 |
 | --- | --- |
@@ -99,11 +99,9 @@ pipeline {
 | `Checking out Revision 12d062f… (refs/remotes/origin/main)` | 작업 공간에 가져온 소스가 어느 브랜치의 어느 커밋인지 확인할 수 있다. |
 | `Hello Jenkins v1` · `Finished: SUCCESS` | GitHub에 저장한 Hello 단계가 실행되어 성공했다. |
 
-#1과 #2의 출력 문구는 같다. #1은 Jenkins 화면에 입력한 스크립트를 실행했고, #2는 GitHub에서 읽은 스크립트를 실행했다. 두 빌드 모두 사람이 버튼을 눌러 시작했다.
-
 ### 4. GitHub 변경이 반영되는지 확인
 
-`Jenkinsfile`의 `v1`을 `v2`로 바꾸고 `main`에 푸시한다. Jenkins에서 **Build Now**를 누르고 콘솔에 `Hello Jenkins v2`가 나오는지 확인한다. 이 실습에서 푸시는 파일 변경을 GitHub에 올리고, **Build Now**는 Jenkins 실행을 시작한다.
+`Jenkinsfile`의 `v1`을 `v2 by github`로 바꾸고 `main`에 푸시한다. Jenkins에서 **Build Now**를 누르고 콘솔에 `Hello Jenkins v2 by github`가 나오는지 확인한다. 이 실습에서 푸시는 파일 변경을 GitHub에 올리고, **Build Now**는 Jenkins 실행을 시작한다.
 
 #### 실제 빌드 #3에서 확인한 변경
 
@@ -112,7 +110,15 @@ GitHub `main`의 [문구 변경 커밋](https://github.com/dpyorang/jenkins-prac
 - **어느 코드를 실행했나?** 콘솔의 `Checking out Revision`에 표시된 커밋이 `0738f86`로 시작해 GitHub의 변경 커밋과 일치했다.
 - **무엇이 달라졌나?** #2는 `Hello Jenkins v1`, #3은 `Hello Jenkins v2 by github`를 출력했다. #3의 최종 결과는 `Finished: SUCCESS`였다.
 
-이로써 1편의 목표를 확인했다. 작업 설정은 한 번 연결해 두고, 이후 실행할 단계는 저장소의 `Jenkinsfile`에서 변경할 수 있다.
+### 1편 정리 · 세 번의 빌드에서 배운 점
+
+| 빌드 | 이번에 바꾼 것 | 확인한 결과 |
+| --- | --- | --- |
+| #1 | Jenkins 화면의 Script 칸에 `echo`를 작성했다. | `Hello Jenkins v1` 출력으로 첫 수동 실행을 확인했다. |
+| #2 | 같은 작업의 Definition을 바꿔 GitHub의 `Jenkinsfile`을 연결했다. | 출력은 #1과 같았고, `Obtained Jenkinsfile from git` 로그로 파일을 읽은 위치를 확인했다. |
+| #3 | GitHub의 `Jenkinsfile`에서 출력 문구 한 줄을 수정했다. | Jenkins 설정을 다시 편집하지 않아도 새 커밋의 `Hello Jenkins v2 by github`가 출력됐다. |
+
+세 번 모두 실행을 시작한 건 **지금 빌드** 버튼이었다. GitHub에 푸시하면 다음 빌드가 읽을 코드가 바뀌고, 버튼을 누르면 Jenkins가 그 코드를 읽어 실행한다.
 
 ### 막히는 지점 확인
 
