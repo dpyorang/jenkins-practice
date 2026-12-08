@@ -19,7 +19,7 @@
 | --- | --- | --- |
 | [0편 읽기](docs/00-jenkins-basics.md) | 반복되는 검사와 배포에 Jenkins를 사용하는 이유 | 어떤 작업을 자동화하고, 실패하면 어디서 멈추며, 어떤 기록이 남는지 예로 설명한다. |
 | [1편 읽기](docs/01-local-pipeline.md) | Docker로 로컬 Jenkins를 실행하고 GitHub의 `Jenkinsfile` 연결 | `v2`로 바꿔 푸시한 뒤 **Build Now**를 누르면 콘솔에 새 문구가 나온다. |
-| [2편 읽기](docs/02-test-and-package.md) | HTML 제목 검사, 실패 로그 확인, ZIP 결과물 보관 | 실패 시 패키징이 건너뛰어지고, 수정 후 ZIP을 내려받을 수 있다. |
+| [2편 읽기](docs/02-test-and-package.md) | Java 배송비 계산, Gradle로 JUnit 실행, JAR 보관 | 30,000원 경계값 테스트가 실패하면 Package JAR가 생략되고, 복구 후 JAR를 내려받을 수 있다. |
 | [3편 읽기](docs/03-webhook-and-deploy.md) | 실습 서버에서 GitHub 웹훅과 배포 연결 | `main`에 푸시하면 자동 실행되며, 실패한 변경은 실습 페이지에 배포되지 않는다. |
 
 ## 실습 기록 방법
