@@ -89,6 +89,18 @@ pipeline {
 
 비공개 저장소라면 Jenkins에 저장소 읽기용 자격 증명을 추가한다. 저장 후 **Build Now**로 `v1`이 출력되는지 확인한다.
 
+#### 실제 빌드 #2에서 GitHub 연결 확인
+
+작업 설정에서 **Pipeline script from SCM → Git**을 선택하고 공개 저장소 `https://github.com/dpyorang/jenkins-practice.git`, 브랜치 `*/main`, Script Path `Jenkinsfile`을 지정했다. Credentials는 기본값으로 두고 **지금 빌드**를 눌렀다.
+
+| 빌드 #2에서 확인한 로그 | 의미 |
+| --- | --- |
+| `Obtained Jenkinsfile from git` | Jenkins가 Git 저장소에서 파이프라인 정의를 읽었다. |
+| `Checking out Revision 12d062f… (refs/remotes/origin/main)` | 작업 공간에 가져온 소스가 어느 브랜치의 어느 커밋인지 확인할 수 있다. |
+| `Hello Jenkins v1` · `Finished: SUCCESS` | GitHub에 저장한 Hello 단계가 실행되어 성공했다. |
+
+#1과 #2의 출력 문구는 같다. #1은 Jenkins 화면에 입력한 스크립트를 실행했고, #2는 GitHub에서 읽은 스크립트를 실행했다. 두 빌드 모두 사람이 버튼을 눌러 시작했다.
+
 ### 4. GitHub 변경이 반영되는지 확인
 
 `Jenkinsfile`의 `v1`을 `v2`로 바꾸고 `main`에 푸시한다. Jenkins에서 **Build Now**를 누르고 콘솔에 `Hello Jenkins v2`가 나오는지 확인한다. 이 실습에서 푸시는 파일 변경을 GitHub에 올리고, **Build Now**는 Jenkins 실행을 시작한다.
