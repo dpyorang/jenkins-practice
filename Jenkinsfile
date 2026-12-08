@@ -4,7 +4,7 @@ pipeline {
     stages {
         stage('Hello') {
             steps {
-                echo 'Hello Jenkins v1'
+                echo 'Hello Jenkins v2 by github'
             }
         }
     }
