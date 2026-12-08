@@ -105,6 +105,15 @@ pipeline {
 
 `Jenkinsfile`의 `v1`을 `v2`로 바꾸고 `main`에 푸시한다. Jenkins에서 **Build Now**를 누르고 콘솔에 `Hello Jenkins v2`가 나오는지 확인한다. 이 실습에서 푸시는 파일 변경을 GitHub에 올리고, **Build Now**는 Jenkins 실행을 시작한다.
 
+#### 실제 빌드 #3에서 확인한 변경
+
+GitHub `main`의 [문구 변경 커밋](https://github.com/dpyorang/jenkins-practice/commit/0738f8635675cfbd6abc8a9e2cc8d911476180aa)에서 `echo`의 메시지를 `Hello Jenkins v1`에서 `Hello Jenkins v2 by github`로 바꿨다. 기존 Jenkins 작업에서 **지금 빌드**를 눌렀다.
+
+- **어느 코드를 실행했나?** 콘솔의 `Checking out Revision`에 표시된 커밋이 `0738f86`로 시작해 GitHub의 변경 커밋과 일치했다.
+- **무엇이 달라졌나?** #2는 `Hello Jenkins v1`, #3은 `Hello Jenkins v2 by github`를 출력했다. #3의 최종 결과는 `Finished: SUCCESS`였다.
+
+이로써 1편의 목표를 확인했다. 작업 설정은 한 번 연결해 두고, 이후 실행할 단계는 저장소의 `Jenkinsfile`에서 변경할 수 있다.
+
 ### 막히는 지점 확인
 
 - 관리 화면이 열리지 않으면 `docker ps -a --filter name=jenkins-practice`로 상태를 본다. 이미 만든 컨테이너가 중지 상태라면 `docker start jenkins-practice`으로 다시 시작한다.
