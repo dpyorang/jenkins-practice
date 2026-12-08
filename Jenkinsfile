@@ -2,9 +2,21 @@ pipeline {
     agent any
 
     stages {
-        stage('Hello') {
+        stage('Test') {
             steps {
-                echo 'Hello Jenkins v2 by github'
+                sh './gradlew clean test'
+            }
+            post {
+                always {
+                    junit 'build/test-results/test/TEST-*.xml'
+                }
+            }
+        }
+
+        stage('Package JAR') {
+            steps {
+                sh './gradlew jar'
+                archiveArtifacts artifacts: 'build/libs/shipping-fee.jar', fingerprint: true
             }
         }
     }
